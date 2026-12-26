@@ -13,6 +13,6 @@ spec:
     spec:
       containers:
       - name: client
-        image: amadou11/jenkins-main:8
+        image: amadou11/jenkins-main:17
         ports:
         - containerPort: 3000
