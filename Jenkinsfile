@@ -6,7 +6,7 @@ pipeline {
             steps {
                 sh "echo '${IMAGE_TAG}'"
                 cat deployment.yml
-                sh "sed -i 's/jenkins-main-config.*/jenkins-main-config:${IMAGE_TAG}' deployment.yml"
+                sh "sed -i 's/jenkins-main-config.*/jenkins-main-config:${IMAGE_TAG}/g' deployment.yml"
                 cat deployment.yml
             }
         }
