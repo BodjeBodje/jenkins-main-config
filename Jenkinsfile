@@ -9,7 +9,7 @@ pipeline {
             steps {
                 sh "echo '${IMAGE_TAG}'"
                 cat deployment.yml
-                sh "sed -i 's/jenkins-main-config.*/jenkins-main-config:${IMAGE_TAG}/g' deployment.yml"
+                sh "sed -i 's/jenkins-main.*/jenkins-main:${IMAGE_TAG}/g' deployment.yml"
                 cat deployment.yml
             }
         }
@@ -21,7 +21,7 @@ pipeline {
                 sh 'git add deployment.yml'
                 sh "git commit -m 'update image tag $IMAGE_TAG'"
                 withCredentials([usernamePassword(credentialsId: 'github2-main', passwordVariable: 'pswdd', usernameVariable: 'usname')]) {
-                    sh 'git push https://$usname:$pswdd@github.com/BodjeBodje/jenkins-manifest-update-config.git HEAD:main'
+                    sh 'git push https://$usname:$pswdd@github.com/BodjeBodje/jenkins-main-config.git HEAD:main'
             }
         }
     }
