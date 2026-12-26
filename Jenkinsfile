@@ -2,9 +2,10 @@ pipeline {
     agent any
 
     stages {
-        stage('Hello') {
+        stage('Update image') {
             steps {
-                echo 'Hello World'
+                
+                sh '${IMAGE_TAG}'
             }
         }
     }
