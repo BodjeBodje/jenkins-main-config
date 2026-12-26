@@ -8,9 +8,9 @@ pipeline {
         stage('Update image') {
             steps {
                 sh "echo '${IMAGE_TAG}'"
-                cat deployment.yml
+                sh 'cat deployment.yml'
                 sh "sed -i 's/jenkins-main.*/jenkins-main:${IMAGE_TAG}/g' deployment.yml"
-                cat deployment.yml
+                sh 'cat deployment.yml'
             }
         }
         stage('login & add & commit') {
