@@ -5,7 +5,7 @@ pipeline {
         stage('Update image') {
             steps {
                 
-                sh '${IMAGE_TAG}'
+                sh "echo '${IMAGE_TAG}'"
             }
         }
     }
